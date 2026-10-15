@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontispicio del Leviatán</title>
+<meta name="description" content="El frontispicio del Leviatán (1651) para proyectar en clase: zoom sobre cada parte del grabado, marcas sobre la imagen y la filosofía política de Hobbes en el margen.">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="boton" href="../" title="Volver al módulo de filosofía política">← Módulo</a>
+  <h1 class="titulo">Frontispicio del <em>Leviatán</em> <span class="anio">1651</span></h1>
+  <nav class="botones" aria-label="Mandos">
+    <button type="button" class="boton" id="btn-recorrido">▶ Recorrido</button>
+    <button type="button" class="boton" id="btn-columnas" aria-pressed="false">Dos columnas <kbd>C</kbd></button>
+    <button type="button" class="boton" id="btn-pantalla">Pantalla completa <kbd>F</kbd></button>
+    <button type="button" class="boton" id="btn-ayuda" aria-label="Teclas">?</button>
+  </nav>
+</header>
+
+<main class="mesa" id="mesa">
+  <div class="visor" id="visor">
+    <div class="lamina" id="lamina">
+      <img id="grabado" src="assets/grabado-1651.jpg" width="1930" height="3078" draggable="false"
+           alt="Frontispicio del Leviatán (1651). Arriba, un gigante coronado hecho de cientos de personas, con una espada a la izquierda y un báculo a la derecha, se alza sobre colinas y una ciudad. Abajo, el título sobre una tela colgada, entre dos columnas de cinco paneles.">
+      <svg id="capa" viewBox="0 0 1930 3078" role="group" aria-label="Partes del grabado">
+        <defs>
+          <filter id="borde-suave" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <g id="recortes-defs"></g>
+        </defs>
+        <g id="columnas-dibujo" aria-hidden="true"></g>
+        <path id="foco" aria-hidden="true" fill-rule="evenodd" filter="url(#borde-suave)"></path>
+        <g id="recortes" aria-hidden="true"></g>
+        <g id="marcas" aria-hidden="true"></g>
+        <g id="zonas"></g>
+      </svg>
+    </div>
+
+    <!-- Texto de cada parada, al costado del grabado (el velo oscurece ese costado) -->
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <div class="texto" id="texto" aria-live="polite"></div>
+
+    <!-- Rótulos de la vista "Dos columnas": van en los márgenes negros -->
+    <div class="rotulo-col rotulo-izq" id="rotulo-izq" hidden></div>
+    <div class="rotulo-col rotulo-der" id="rotulo-der" hidden></div>
+  </div>
+</main>
+
+<div class="cortina" id="cortina" hidden></div>
+
+<div class="ayuda" id="ayuda" role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo" hidden>
+  <div class="ayuda-caja">
+    <h2 id="ayuda-titulo">Teclas</h2>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>Av Pág</kbd> <kbd>Enter</kbd></dt><dd>Siguiente: zoom y pregunta → qué significa → parte que sigue. Al final, “Dos columnas” y el cierre.</dd>
+      <dt><kbd>←</kbd> <kbd>Re Pág</kbd></dt><dd>Un paso atrás.</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd> rueda del mouse</dt><dd>Acercar o alejar. Arrastrá con el mouse para moverte. <kbd>0</kbd> vuelve al encuadre de la parte.</dd>
+      <dt><kbd>Inicio</kbd> <kbd>Esc</kbd></dt><dd>Volver al grabado entero, para empezar de nuevo.</dd>
+      <dt><kbd>B</kbd> <kbd>.</kbd></dt><dd>Pantalla negra. Cualquier tecla la saca.</dd>
+      <dt><kbd>C</kbd></dt><dd>Vista “Dos columnas” (otra vez <kbd>C</kbd>: volver adonde estaba).</dd>
+      <dt><kbd>F</kbd></dt><dd>Pantalla completa.</dd>
+      <dt>Clic</dt><dd>En cualquier parte del grabado, abre esa parte.</dd>
+    </dl>
+    <p>El control remoto de presentaciones manda <kbd>Av Pág</kbd> y <kbd>Re Pág</kbd>: funciona sin configurar nada. Cualquier tecla cierra esta ayuda.</p>
+    <button type="button" class="boton" id="btn-ayuda-cerrar">Cerrar</button>
+  </div>
+</div>
+
+<footer class="pie"><p>Copyright Prof Dan M. Mecikovsky</p></footer>
+
+<script src="assets/zonas-trazos.js"></script>
+<script src="assets/zonas.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

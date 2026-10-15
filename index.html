@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filosofía política</title>
+<meta name="description" content="Módulo de filosofía política para 5.º año: Aristóteles, Hobbes y Rousseau. ¿Por qué obedecemos?">
+<style>
+  :root {
+    --papel: #efe3c8;
+    --papel-claro: #f8f0de;
+    --tinta: #241a13;
+    --noche: #120d09;
+    --borravino: #8b1a1a;
+    --rojo-claro: #ff8f80;
+    --mostaza: #b8923a;
+    --mostaza-claro: #e7cf8b;
+    --piso: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--noche); }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: var(--serif); font-size: clamp(17px, .6vw + 13px, 22px); line-height: 1.45;
+    color: var(--papel-claro);
+    background: radial-gradient(ellipse at 50% 30%, #2a1f17 0%, var(--noche) 70%) fixed;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--mostaza-claro); outline-offset: 3px; }
+  .ancho { width: min(1180px, 100% - 32px); margin: 0 auto; }
+
+  /* ---------- Encabezado ---------- */
+  header { padding: clamp(28px, 6vh, 64px) 0 8px; text-align: center; }
+  .volanta { margin: 0; font-size: max(var(--piso), .7em); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--mostaza-claro); }
+  h1 { margin: .15em 0 .2em; font-size: clamp(38px, 6vw, 80px); line-height: 1.02; letter-spacing: -.01em; }
+  .pregunta { margin: 0 auto; max-width: 34ch; font-size: clamp(20px, 1.6vw + 10px, 32px); font-style: italic; line-height: 1.3; }
+
+  /* ---------- Escenario de recortes ---------- */
+  .escenario { position: relative; margin-top: clamp(8px, 3vh, 32px); }
+  .instruccion { margin: 0 0 .4em; text-align: center; font-weight: 700; color: var(--mostaza-claro); }
+  .figuras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 2vw, 36px); align-items: end; }
+  .figura {
+    display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+    color: inherit; font: inherit; text-align: center;
+  }
+  .figura svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .rotulo { display: block; margin-top: .2em; font-weight: 700; font-size: clamp(16px, 1vw + 10px, 26px); line-height: 1.15; }
+  .rotulo small { display: block; font-size: max(var(--piso), .62em); letter-spacing: .08em; color: var(--mostaza-claro); }
+  .figura[aria-pressed="true"] .rotulo { color: var(--mostaza-claro); }
+
+  /* El papel: borde claro recortado a tijera y sombra dura, como en Gilliam */
+  .pieza { filter: drop-shadow(5px 8px 0 rgba(0,0,0,.55)); }
+  .borde { fill: var(--papel-claro); }
+  .hueco { fill: #0b0806; }
+  .pieza, .emblema { transform-box: view-box; }
+
+  /* Todo se mueve a saltos (steps): stop motion de recortes */
+  .cuerpo-todo { animation: respirar 2.6s steps(1, end) infinite; transform-box: view-box; transform-origin: 320px 900px; }
+  @keyframes respirar {
+    0%   { transform: none; }
+    25%  { transform: translateY(-6px) rotate(-.6deg); }
+    50%  { transform: translateY(0) rotate(.4deg); }
+    75%  { transform: translateY(-3px) rotate(0); }
+  }
+  .figura:nth-child(2) .cuerpo-todo { animation-delay: -.9s; }
+  .figura:nth-child(3) .cuerpo-todo { animation-delay: -1.7s; }
+
+  .tapa { transition: transform .45s steps(4, end); }
+  .abierta .tapa { transform: rotate(-62deg) translate(-40px, -40px); }
+  .emblema { opacity: 0; transform: translateY(260px); transition: transform .6s steps(5, end) .15s, opacity 0s .15s; }
+  .abierta .emblema { opacity: 1; transform: translateY(0); }
+  .mandibula { transition: transform .1s steps(1); }
+  .hablando .mandibula { animation: hablar .26s steps(1, end) infinite; }
+  @keyframes hablar { 0% { transform: translateY(0); } 50% { transform: translateY(16px); } }
+
+  /* ---------- Lo que dice (tira de papel) ---------- */
+  .dice {
+    position: relative; margin: clamp(10px, 2vh, 22px) auto 0; width: min(860px, 100%);
+    min-height: 5.6em; padding: .7em 1.1em .8em;
+    background: var(--papel-claro); color: var(--tinta);
+    clip-path: polygon(0 6%, 3% 0, 30% 4%, 58% 0, 86% 5%, 100% 1%, 99% 52%, 100% 95%, 72% 100%, 44% 96%, 16% 100%, 1% 94%);
+    filter: drop-shadow(5px 8px 0 rgba(0,0,0,.55));
+    text-align: center;
+  }
+  .dice.vacia { background: transparent; color: var(--papel-claro); clip-path: none; filter: none; font-style: italic; opacity: .8; }
+  .dice .frase { display: block; font-size: 1.2em; font-weight: 700; font-style: italic; line-height: 1.3; }
+  .dice .obra { display: block; margin-top: .35em; font-size: max(var(--piso), .72em); font-weight: 700; color: var(--borravino); letter-spacing: .04em; }
+  .dice.entra { animation: entra .36s steps(3, end); }
+  @keyframes entra { 0% { transform: translateY(26px) rotate(-2deg); } 50% { transform: translateY(8px) rotate(1deg); } }
+  .boton.reinicio { display: flex; margin: 12px auto 0; }
+
+  .boton {
+    display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding: .25em 1em;
+    font: 700 max(16px, .85em) var(--serif); color: var(--tinta); background: var(--papel);
+    border: 2px solid #dccaa4; border-radius: 3px; cursor: pointer; text-decoration: none;
+  }
+  .boton:hover { background: var(--mostaza-claro); }
+
+  /* ---------- Materiales ---------- */
+  .materiales { padding: clamp(32px, 7vh, 72px) 0 40px; }
+  .materiales h2 { margin: 0 0 .6em; text-align: center; font-size: clamp(26px, 2.4vw + 10px, 44px); }
+  .tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .tarjeta { padding: 1em 1.1em 1.2em; background: rgba(248, 240, 222, .06); border-top: 5px solid var(--mostaza); }
+  .tarjeta.activa { border-top-color: var(--borravino); background: rgba(248, 240, 222, .1); }
+  .tarjeta h3 { margin: 0; font-size: 1.25em; }
+  .tarjeta .fechas { margin: 0 0 .6em; font-size: max(var(--piso), .7em); font-weight: 700; letter-spacing: .08em; color: var(--mostaza-claro); }
+  .tarjeta p { margin: 0 0 .8em; }
+  .tarjeta ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tarjeta .boton { width: 100%; justify-content: space-between; }
+  .pronto { font-style: italic; opacity: .75; }
+
+  .creditos { margin: 0 auto 18px; font-size: var(--piso); font-weight: 700; text-align: center; opacity: .7; }
+  footer { padding: 6px; background: var(--tinta); border-top: 3px solid var(--borravino); text-align: center; }
+  footer p { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+
+  @media (max-width: 720px) {
+    .tarjetas { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cuerpo-todo, .hablando .mandibula, .dice.entra { animation: none; }
+    .tapa, .emblema { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ancho">
+  <p class="volanta">5.º año · Filosofía · Módulo</p>
+  <h1>Filosofía política</h1>
+  <p class="pregunta">¿Por qué obedecemos? ¿De dónde sale el poder de quien manda?</p>
+</header>
+
+<main>
+  <section class="escenario ancho" aria-label="Los tres filósofos del módulo">
+    <p class="instruccion">Cliqueá a cada filósofo para que hable.</p>
+    <div class="figuras" id="figuras"></div>
+    <p class="dice vacia" id="dice" aria-live="polite">Tres respuestas, tres épocas: la naturaleza, el miedo, la libertad.</p>
+    <button type="button" class="boton reinicio" id="reiniciar">↺ Volver a empezar</button>
+  </section>
+
+  <section class="materiales ancho" aria-labelledby="mat-titulo">
+    <h2 id="mat-titulo">Materiales del módulo</h2>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <h3>Aristóteles</h3>
+        <p class="fechas">384–322 a. C.</p>
+        <p>La comunidad política como algo natural: vivimos en la <i>polis</i> porque somos seres que hablan y deliberan.</p>
+        <p class="pronto">Materiales en preparación.</p>
+      </article>
+      <article class="tarjeta activa">
+        <h3>Thomas Hobbes</h3>
+        <p class="fechas">1588–1679</p>
+        <p>Sin un poder común, la guerra de todos contra todos. El pacto crea al Estado: el Leviatán.</p>
+        <ul>
+          <li><a class="boton" href="hobbes-leviatan.html">Filminas de clase <span aria-hidden="true">→</span></a></li>
+          <li><a class="boton" href="leviatan/">El frontispicio, para recorrer <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </article>
+      <article class="tarjeta">
+        <h3>Jean-Jacques Rousseau</h3>
+        <p class="fechas">1712–1778</p>
+        <p>El contrato social y la voluntad general: obedecer la ley que uno mismo se da.</p>
+        <p class="pronto">Materiales en preparación.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="creditos ancho">Retratos: Wikimedia Commons, dominio público. Frontispicio del <i>Leviatán</i> (1651): British Library.</p>
+</main>
+
+<footer><p>Copyright Prof Dan M. Mecikovsky</p></footer>
+
+<script>
+(function () {
+  'use strict';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  /* Cada figura: retrato (640 px de ancho), silueta recortada, línea del
+     corte de la tapa, mandíbula y el emblema que sale de la cabeza.
+     Coordenadas en píxeles del retrato. */
+  var FIGURAS = [
+    { id: 'aristoteles', nombre: 'Aristóteles', fechas: '384–322 a. C.', img: 'assets/aristoteles.jpg', alto: 857,
+      silueta: [[330,72],[380,78],[430,95],[470,125],[500,170],[522,230],[528,290],[512,335],[495,380],[488,430],[472,480],[452,520],[560,515],[610,540],[640,560],[640,857],[0,857],[0,560],[40,525],[130,512],[205,520],[175,470],[160,420],[140,360],[128,300],[135,230],[160,170],[200,120],[260,85]],
+      corte: 222, bisagra: [130, 222],
+      mandibula: [[200,425],[260,418],[330,428],[400,418],[470,425],[475,470],[450,520],[400,560],[335,575],[270,560],[220,520],[195,470]],
+      emblema: 'templo',
+      frase: 'El hombre es por naturaleza un animal político.', obra: 'Aristóteles, Política, libro I, cap. 2' },
+    { id: 'hobbes', nombre: 'Thomas Hobbes', fechas: '1588–1679', img: 'assets/hobbes.jpg', alto: 675,
+      silueta: [[300,30],[370,35],[430,55],[480,95],[510,150],[525,215],[520,290],[505,350],[495,410],[520,470],[535,560],[560,620],[560,675],[80,675],[95,600],[120,560],[150,500],[115,440],[85,370],[75,290],[85,210],[115,140],[160,85],[225,45]],
+      corte: 180, bisagra: [76, 180],
+      mandibula: [[300,428],[360,422],[420,434],[480,427],[470,472],[430,520],[380,545],[335,530],[305,482]],
+      emblema: 'leviatan',
+      frase: 'Durante el tiempo en que los hombres viven sin un poder común que los atemorice a todos, se hallan en la condición o estado que se denomina de guerra; una guerra tal que es la de todos contra todos.', obra: 'Hobbes, Leviatán, cap. XIII' },
+    { id: 'rousseau', nombre: 'Jean-Jacques Rousseau', fechas: '1712–1778', img: 'assets/rousseau.jpg', alto: 891,
+      silueta: [[290,25],[360,30],[420,50],[470,90],[505,150],[520,220],[527,300],[515,370],[490,430],[455,480],[420,500],[520,560],[600,600],[640,640],[640,891],[0,891],[0,600],[50,555],[130,510],[150,470],[100,430],[65,370],[55,300],[60,220],[90,150],[140,85],[210,45]],
+      corte: 182, bisagra: [55, 182],
+      mandibula: [[280,420],[330,413],[390,420],[410,440],[395,470],[355,488],[310,485],[283,460]],
+      emblema: 'cadena',
+      frase: 'El hombre ha nacido libre y, sin embargo, por todas partes se encuentra encadenado.', obra: 'Rousseau, Del contrato social, libro I, cap. 1' }
+  ];
+  var BASE = 900;   // todos los retratos apoyan en la misma línea
+
+  function el(tag, attrs, padre) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (padre) padre.appendChild(e);
+    return e;
+  }
+  function puntos(p) { return p.map(function (q) { return q.join(','); }).join(' '); }
+  // corte a tijera: línea en zigzag a la altura y
+  function zigzag(y, ancho) {
+    var p = [], k = 0;
+    for (var x = -20; x <= ancho + 20; x += 32) p.push([x, y + (k++ % 2 ? 7 : -6)]);
+    return p;
+  }
+
+  /* Emblemas de papel que salen de la cabeza */
+  function emblema(tipo, g, f) {
+    var cx = 320, arriba = -230;
+    if (tipo === 'leviatan') {
+      el('rect', { x: cx - 112, y: arriba - 6, width: 224, height: 270, 'class': 'borde' }, g);
+      el('image', { href: 'assets/leviatan-gigante.jpg', x: cx - 104, y: arriba + 2, width: 208, height: 251 }, g);
+    } else if (tipo === 'templo') {
+      var p = 'var(--papel-claro)', t = '#241a13';
+      el('polygon', { points: puntos([[cx - 150, arriba + 80], [cx, arriba], [cx + 150, arriba + 80]]), fill: p, stroke: t, 'stroke-width': 6 }, g);
+      el('rect', { x: cx - 150, y: arriba + 80, width: 300, height: 22, fill: p, stroke: t, 'stroke-width': 6 }, g);
+      for (var i = 0; i < 5; i++) el('rect', { x: cx - 135 + i * 62, y: arriba + 108, width: 24, height: 120, fill: p, stroke: t, 'stroke-width': 5 }, g);
+      el('rect', { x: cx - 165, y: arriba + 230, width: 330, height: 26, fill: p, stroke: t, 'stroke-width': 6 }, g);
+      var tx = el('text', { x: cx, y: arriba + 66, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 700, fill: t, 'font-family': 'Georgia, serif' }, g);
+      tx.textContent = 'ΠΟΛΙΣ';
+    } else if (tipo === 'cadena') {
+      var s = { fill: 'none', stroke: 'var(--papel-claro)', 'stroke-width': 22, 'stroke-linecap': 'round' };
+      var o = { fill: 'none', stroke: '#241a13', 'stroke-width': 34, 'stroke-linecap': 'round' };
+      [[cx - 120, -10], [cx + 120, 10]].forEach(function (q, i) {
+        [o, s].forEach(function (st) { el('ellipse', Object.assign({ cx: q[0], cy: arriba + 120 + q[1], rx: 62, ry: 38, transform: 'rotate(' + (i ? 12 : -12) + ' ' + q[0] + ' ' + (arriba + 120) + ')' }, st), g); });
+      });
+      // el eslabón del medio, roto: dos medias lunas que se separan
+      [o, s].forEach(function (st) {
+        el('path', Object.assign({ d: 'M' + (cx - 20) + ' ' + (arriba + 78) + ' a55 38 0 0 0 0 78' }, st), g);
+        el('path', Object.assign({ d: 'M' + (cx + 20) + ' ' + (arriba + 92) + ' a55 38 0 0 1 0 78' }, st), g);
+      });
+    }
+  }
+
+  var contenedor = document.getElementById('figuras');
+  var botones = [];
+  FIGURAS.forEach(function (f, n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'figura'; b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', f.nombre + ': cliqueá para que hable');
+    var svg = el('svg', { viewBox: '-20 -260 680 1180', 'aria-hidden': 'true' });
+    var defs = el('defs', {}, svg);
+    var dy = BASE - f.alto;
+    var silueta = puntos(f.silueta);
+
+    // recortes: silueta entera, parte de arriba y de abajo del corte, mandíbula
+    var arribaZ = zigzag(f.corte, 640);
+    var cpS = el('clipPath', { id: 's-' + f.id }, defs); el('polygon', { points: silueta }, cpS);
+    var cpA = el('clipPath', { id: 'a-' + f.id }, defs);
+    el('polygon', { points: puntos([[-40, -40]].concat(arribaZ, [[700, -40]])) }, cpA);
+    var cpB = el('clipPath', { id: 'b-' + f.id }, defs);
+    el('polygon', { points: puntos([[-40, 2000]].concat(arribaZ, [[700, 2000]])) }, cpB);
+    var cpM = el('clipPath', { id: 'm-' + f.id }, defs); el('polygon', { points: puntos(f.mandibula) }, cpM);
+
+    var todo = el('g', { 'class': 'cuerpo-todo' }, svg);
+    var g = el('g', { transform: 'translate(0,' + dy + ')' }, todo);
+
+    // hueco oscuro que queda al levantar la tapa
+    el('polygon', { points: silueta, 'class': 'hueco', 'clip-path': 'url(#a-' + f.id + ')' }, g);
+
+    // cuerpo: borde de papel + retrato recortado
+    var cuerpo = el('g', { 'class': 'pieza', 'clip-path': 'url(#b-' + f.id + ')' }, g);
+    el('polygon', { points: silueta, 'class': 'borde', stroke: 'var(--papel-claro)', 'stroke-width': 18, 'stroke-linejoin': 'round' }, cuerpo);
+    el('image', { href: f.img, width: 640, height: f.alto, 'clip-path': 'url(#s-' + f.id + ')' }, cuerpo);
+    // boca: el hueco que deja la mandíbula al bajar
+    el('polygon', { points: puntos(f.mandibula), 'class': 'hueco' }, cuerpo);
+    var mand = el('g', { 'class': 'mandibula' }, g);
+    el('polygon', { points: puntos(f.mandibula), 'class': 'borde', stroke: 'var(--papel-claro)', 'stroke-width': 10, 'stroke-linejoin': 'round' }, mand);
+    el('image', { href: f.img, width: 640, height: f.alto, 'clip-path': 'url(#m-' + f.id + ')' }, mand);
+
+    // tapa de la cabeza, con bisagra
+    var tapa = el('g', { 'class': 'tapa pieza' }, g);
+    tapa.style.transformOrigin = f.bisagra[0] + 'px ' + f.bisagra[1] + 'px';
+    var tapaR = el('g', { 'clip-path': 'url(#a-' + f.id + ')' }, tapa);
+    el('polygon', { points: silueta, 'class': 'borde', stroke: 'var(--papel-claro)', 'stroke-width': 18, 'stroke-linejoin': 'round' }, tapaR);
+    el('image', { href: f.img, width: 640, height: f.alto, 'clip-path': 'url(#s-' + f.id + ')' }, tapaR);
+    // filo claro del corte, para que se vea el papel
+    el('polyline', { points: puntos(arribaZ), fill: 'none', stroke: 'var(--papel-claro)', 'stroke-width': 8, 'clip-path': 'url(#s-' + f.id + ')' }, tapaR);
+
+    // el emblema sale por el corte, delante de la tapa abierta
+    var vent = el('g', { 'clip-path': 'url(#ve-' + f.id + ')' }, g);
+    var cpV = el('clipPath', { id: 've-' + f.id }, defs);
+    el('rect', { x: -40, y: -600, width: 720, height: f.corte + 600 }, cpV);
+    var emb = el('g', { 'class': 'emblema pieza' }, vent);
+    emblema(f.emblema, emb, f);
+
+    b.appendChild(svg);
+    var r = document.createElement('span'); r.className = 'rotulo';
+    r.textContent = f.nombre;
+    var sm = document.createElement('small'); sm.textContent = f.fechas; r.appendChild(sm);
+    b.appendChild(r);
+    b.addEventListener('click', function () { hablar(n); });
+    contenedor.appendChild(b);
+    botones.push(b);
+  });
+
+  var dice = document.getElementById('dice'), inicial = dice.innerHTML, abierta = -1, callar;
+  function cerrar() {
+    botones.forEach(function (b) { b.classList.remove('abierta', 'hablando'); b.setAttribute('aria-pressed', 'false'); });
+    clearTimeout(callar);
+  }
+  function hablar(n) {
+    cerrar();
+    if (abierta === n) { abierta = -1; dice.className = 'dice vacia'; dice.innerHTML = inicial; return; }
+    abierta = n;
+    var f = FIGURAS[n], b = botones[n];
+    b.classList.add('abierta', 'hablando'); b.setAttribute('aria-pressed', 'true');
+    callar = setTimeout(function () { b.classList.remove('hablando'); }, 2200);
+    dice.className = 'dice'; dice.innerHTML = '';
+    var fr = document.createElement('span'); fr.className = 'frase'; fr.textContent = '«' + f.frase + '»';
+    var ob = document.createElement('span'); ob.className = 'obra'; ob.textContent = f.obra;
+    dice.appendChild(fr); dice.appendChild(ob);
+    void dice.offsetWidth; dice.classList.add('entra');
+  }
+  document.getElementById('reiniciar').addEventListener('click', function () {
+    cerrar(); abierta = -1; dice.className = 'dice vacia'; dice.innerHTML = inicial;
+  });
+})();
+</script>
+</body>
+</html>
